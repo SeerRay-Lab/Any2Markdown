@@ -583,22 +583,23 @@
     <div class="brand">
       <div>
         <h1>Any2Markdown</h1>
-        <div class="sub">文档 · 网页 → Markdown</div>
+        <div class="sub" data-i18n="sub">文档 · 网页 → Markdown</div>
       </div>
     </div>
     <div class="meta" id="meta">
       <div class="menu-wrap">
-        <button class="pill pill-btn" id="btn-model" title="选择模型" aria-haspopup="true">
+        <button class="pill pill-btn" id="btn-model" title="选择模型" data-i18n-title="selectModel" aria-haspopup="true">
           <span class="dot" id="model-dot"></span><b id="model-name">-</b><svg class="i chev"><use href="#i-chevron"/></svg>
         </button>
         <div class="menu" id="model-menu" hidden>
-          <div class="menu-title">选择模型</div>
+          <div class="menu-title" data-i18n="selectModel">选择模型</div>
           <div id="model-list"></div>
           <div class="menu-sep"></div>
-          <button class="menu-item" id="btn-model-add"><svg class="i"><use href="#i-plus"/></svg>新增模型</button>
+          <button class="menu-item" id="btn-model-add"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="addModel">新增模型</span></button>
         </div>
       </div>
-      <button class="icon-btn" id="btn-theme" title="切换主题"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn" id="btn-lang" title="Switch language / 切换语言" style="font-size:12px;font-weight:600;width:auto;padding:0 10px;">EN</button>
+      <button class="icon-btn" id="btn-theme" title="切换主题" data-i18n-title="toggleTheme"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -607,17 +608,17 @@
   <aside class="side">
     <section class="panel">
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="file"><svg class="i"><use href="#i-file"/></svg>文件</button>
-        <button class="tab" data-tab="url"><svg class="i"><use href="#i-globe"/></svg>网页</button>
+        <button class="tab active" data-tab="file"><svg class="i"><use href="#i-file"/></svg><span data-i18n="tabFile">文件</span></button>
+        <button class="tab" data-tab="url"><svg class="i"><use href="#i-globe"/></svg><span data-i18n="tabUrl">网页</span></button>
       </div>
 
       <div class="panel-body">
         <div class="mode-block">
-          <div class="field">解析方式</div>
+          <div class="field" data-i18n="parseMode">解析方式</div>
           <div class="seg seg-full" id="mode-seg">
             <button class="ghost" data-mode="ocr">OCR</button>
-            <button class="ghost" data-mode="auto">自动</button>
-            <button class="ghost" data-mode="direct">直接解析</button>
+            <button class="ghost" data-mode="auto" data-i18n="modeAuto">自动</button>
+            <button class="ghost" data-mode="direct" data-i18n="modeDirect">直接解析</button>
           </div>
           <div class="mode-desc" id="mode-desc"></div>
         </div>
@@ -625,8 +626,8 @@
         <div class="tab-content active" data-tab="file">
           <div class="drop-zone" id="drop-zone">
             <div class="dz-icon"><svg class="i"><use href="#i-upload"/></svg></div>
-            <div class="dz-title"><em>点击选择</em> 或拖入文件</div>
-            <div class="hint">也可直接 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴文件 / 截图</div>
+            <div class="dz-title" data-i18n-html="dropTitle"><em>点击选择</em> 或拖入文件</div>
+            <div class="hint" data-i18n-html="dropHint">也可直接 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴文件 / 截图</div>
             <div class="formats"><span>PDF</span><span>DOCX</span><span>PPTX</span><span>XLSX</span><span>PNG</span><span>JPG</span></div>
             <input type="file" id="file-input" hidden />
           </div>
@@ -636,24 +637,24 @@
               <div class="name" id="filename"></div>
               <div class="size" id="filesize"></div>
             </div>
-            <button class="ghost danger" id="btn-clear-file" title="移除"><svg class="i"><use href="#i-x"/></svg></button>
+            <button class="ghost danger" id="btn-clear-file" title="移除" data-i18n-title="remove"><svg class="i"><use href="#i-x"/></svg></button>
           </div>
-          <button class="primary" id="btn-file"><svg class="i"><use href="#i-sparkle"/></svg>转换为 Markdown</button>
+          <button class="primary" id="btn-file"><svg class="i"><use href="#i-sparkle"/></svg><span data-i18n="convertFile">转换为 Markdown</span></button>
         </div>
 
         <div class="tab-content" data-tab="url">
-          <label class="field" for="url-input">网页地址</label>
+          <label class="field" for="url-input" data-i18n="webUrl">网页地址</label>
           <div class="input-icon">
             <svg class="i"><use href="#i-link"/></svg>
             <input type="url" id="url-input" placeholder="https://example.com/article" />
           </div>
           <label class="switch-row">
             <span class="switch"><input type="checkbox" id="url-download-images" checked /><span class="track"></span></span>
-            <span class="txt">下载图片到本地<small>缓存网页图片，结果图文并茂、链接不易失效</small></span>
+            <span class="txt" data-i18n-html="downloadImages">下载图片到本地<small>缓存网页图片，结果图文并茂、链接不易失效</small></span>
           </label>
-          <button class="primary" id="btn-url"><svg class="i"><use href="#i-globe"/></svg>抓取并转换</button>
+          <button class="primary" id="btn-url"><svg class="i"><use href="#i-globe"/></svg><span data-i18n="fetchConvert">抓取并转换</span></button>
         </div>
-        <div class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速提交</div>
+        <div class="kbd-hint" data-i18n-html="kbdSubmit"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速提交</div>
       </div>
     </section>
   </aside>
@@ -661,13 +662,13 @@
   <section class="panel result">
     <div class="result-toolbar">
       <div class="seg">
-        <button class="ghost active" id="btn-view-render"><svg class="i"><use href="#i-eye"/></svg>预览</button>
-        <button class="ghost" id="btn-view-raw"><svg class="i"><use href="#i-code"/></svg>源码</button>
+        <button class="ghost active" id="btn-view-render"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="preview">预览</span></button>
+        <button class="ghost" id="btn-view-raw"><svg class="i"><use href="#i-code"/></svg><span data-i18n="source">源码</span></button>
       </div>
       <div class="actions">
-        <button class="ghost danger" id="btn-stop" hidden><svg class="i"><use href="#i-x"/></svg>停止</button>
-        <button class="ghost" id="btn-copy" disabled><svg class="i"><use href="#i-copy"/></svg><span>复制</span></button>
-        <button class="ghost" id="btn-download" disabled><svg class="i"><use href="#i-download"/></svg>下载 .md</button>
+        <button class="ghost danger" id="btn-stop" hidden><svg class="i"><use href="#i-x"/></svg><span data-i18n="stop">停止</span></button>
+        <button class="ghost" id="btn-copy" disabled><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copy">复制</span></button>
+        <button class="ghost" id="btn-download" disabled><svg class="i"><use href="#i-download"/></svg><span data-i18n="downloadMd">下载 .md</span></button>
       </div>
     </div>
     <div class="result-head">
@@ -683,14 +684,14 @@
     <div class="output-wrap">
       <div class="state" id="state-empty">
         <div class="art"><svg class="i"><use href="#i-sparkle"/></svg></div>
-        <h3>准备就绪</h3>
-        <p>在左侧上传文件或输入网页地址，转换结果会逐页显示在这里。</p>
+        <h3 data-i18n="readyTitle">准备就绪</h3>
+        <p data-i18n="readyDesc">在左侧上传文件或输入网页地址，转换结果会逐页显示在这里。</p>
       </div>
       <div class="state" id="state-loading" hidden>
         <div class="loader"></div>
-        <h3 id="loading-title">处理中…</h3>
+        <h3 id="loading-title" data-i18n="processing">处理中…</h3>
         <div class="timer" id="loading-timer">0.0s</div>
-        <p>大文件或扫描件可能需要较长时间，请耐心等待</p>
+        <p data-i18n="loadingHint">大文件或扫描件可能需要较长时间，请耐心等待</p>
         <div class="skeleton"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="markdown-output rendered" id="output" hidden></div>
@@ -704,21 +705,21 @@
 <dialog id="model-dialog">
   <form id="model-form" novalidate>
     <h3 id="mf-title">编辑模型</h3>
-    <label class="field" for="mf-name">显示名称</label>
-    <input type="text" id="mf-name" placeholder="例如 xiaomi-ocr-0" />
-    <label class="field field-gap" for="mf-model">模型名（请求里的 model）</label>
+    <label class="field" for="mf-name" data-i18n="displayName">显示名称</label>
+    <input type="text" id="mf-name" placeholder="例如 xiaomi-ocr-0" data-i18n-placeholder="namePlaceholder" />
+    <label class="field field-gap" for="mf-model" data-i18n="modelNameLabel">模型名（请求里的 model）</label>
     <input type="text" id="mf-model" placeholder="xiaomi-ocr-0" />
-    <label class="field field-gap" for="mf-base">Base URL（OpenAI 兼容接口）</label>
+    <label class="field field-gap" for="mf-base" data-i18n="baseUrlLabel">Base URL（OpenAI 兼容接口）</label>
     <input type="url" id="mf-base" placeholder="http://host:port/v1" />
     <label class="field field-gap" for="mf-key">API Key</label>
     <input type="password" id="mf-key" autocomplete="new-password" />
-    <div class="dialog-note">配置保存在服务器上，所有使用者共享；API Key 不会回传到浏览器。</div>
+    <div class="dialog-note" data-i18n="dialogNote">配置保存在服务器上，所有使用者共享；API Key 不会回传到浏览器。</div>
     <div class="notice error" id="mf-error" hidden><svg class="i"><use href="#i-alert"/></svg><div class="msg"></div></div>
     <div class="dialog-actions">
-      <button type="button" class="ghost danger" id="mf-delete">删除</button>
+      <button type="button" class="ghost danger" id="mf-delete" data-i18n="delete">删除</button>
       <span class="spacer"></span>
-      <button type="button" class="ghost" id="mf-cancel">取消</button>
-      <button type="submit" class="btn-solid" id="mf-save">保存</button>
+      <button type="button" class="ghost" id="mf-cancel" data-i18n="cancel">取消</button>
+      <button type="submit" class="btn-solid" id="mf-save" data-i18n="save">保存</button>
     </div>
   </form>
 </dialog>
@@ -912,20 +913,254 @@ document.querySelectorAll('.tab').forEach(btn => {
 // ---- Local storage ---------------------------------------------------------
 function lsGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+// ---- i18n (ZH / EN) --------------------------------------------------------
+const I18N = {
+  zh: {
+    sub: '文档 · 网页 → Markdown',
+    selectModel: '选择模型',
+    addModel: '新增模型',
+    editModel: '编辑模型',
+    toggleTheme: '切换主题',
+    tabFile: '文件',
+    tabUrl: '网页',
+    parseMode: '解析方式',
+    modeAuto: '自动',
+    modeDirect: '直接解析',
+    modeDescAuto: '优先直接提取文件自带的文字（有文字层的 PDF、Word / PPT / Excel），速度快、不调用模型；扫描页、图片、旧版 Office 自动交给模型识别。',
+    modeDescDirect: '只提取文件自带的文字，完全不调用模型，最快。扫描件、图片没有文字层，会直接报错。',
+    modeDescOcr: '每页转成图片交给模型识别。表格、公式、版式还原最好；适合扫描件，或直接解析效果不理想时。',
+    modeDescUrlSuffix: ' 网页文章不受影响，仅对链接指向的 PDF / Office 文件生效。',
+    dropTitle: '<em>点击选择</em> 或拖入文件',
+    dropHint: '也可直接 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴文件 / 截图',
+    remove: '移除',
+    convertFile: '转换为 Markdown',
+    webUrl: '网页地址',
+    downloadImages: '下载图片到本地<small>缓存网页图片，结果图文并茂、链接不易失效</small>',
+    fetchConvert: '抓取并转换',
+    kbdSubmit: '<kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速提交',
+    preview: '预览',
+    source: '源码',
+    stop: '停止',
+    copy: '复制',
+    copied: '已复制',
+    downloadMd: '下载 .md',
+    readyTitle: '准备就绪',
+    readyDesc: '在左侧上传文件或输入网页地址，转换结果会逐页显示在这里。',
+    processing: '处理中…',
+    loadingHint: '大文件或扫描件可能需要较长时间，请耐心等待',
+    displayName: '显示名称',
+    namePlaceholder: '例如 xiaomi-ocr-0',
+    modelNameLabel: '模型名（请求里的 model）',
+    baseUrlLabel: 'Base URL（OpenAI 兼容接口）',
+    dialogNote: '配置保存在服务器上，所有使用者共享；API Key 不会回传到浏览器。',
+    delete: '删除',
+    confirmDelete: '确认删除？',
+    cancel: '取消',
+    save: '保存',
+    checking: '检查中…',
+    onlineMs: '在线 · {ms} ms',
+    offline: '离线',
+    noApiKey: ' · 未配置 Key',
+    checkOnline: '检查是否在线',
+    edit: '编辑',
+    cannotConnect: '无法连接服务',
+    switchedTo: '已切换到 {name}',
+    keyConfigured: '已配置，留空则不修改',
+    keyOptional: '没有可留空',
+    errModelRequired: '请填写模型名',
+    errBaseUrl: 'Base URL 需以 http:// 或 https:// 开头',
+    checkingConn: '检查连接…',
+    savedOnline: '已保存，模型在线',
+    addedOnline: '已新增并切换到 {name}，模型在线',
+    savedOffline: '已保存，但{prefix}{text}。可修改后重新保存，或直接关闭。',
+    modelOfflinePrefix: '模型不在线：',
+    modelDeleted: '模型已删除',
+    filePasted: '已粘贴文件',
+    stageParsing: '解析文档…',
+    stageRendering: '渲染页面…',
+    stageOcr: '模型识别中…',
+    phaseUpload: '上传',
+    phaseReceive: '服务器接收',
+    phaseFetch: '抓取',
+    phaseParsing: '直接解析',
+    phaseRendering: '渲染',
+    phaseOcr: '模型识别',
+    slowestStage: '耗时最长的阶段',
+    pageRecognizing: '第 {n} 页 识别中',
+    pageIncomplete: '第 {n} 页 未完成',
+    pageFailed: '第 {n} 页转换失败：{err}',
+    unknownError: '未知错误',
+    pagesCompleted: '已完成 {done} / {total} 页',
+    emptyResult: '（结果为空）',
+    statTotal: '总计',
+    statMode: '模式',
+    statPages: '页数',
+    failedPagesTitle: '失败页: {pages}',
+    failedPagesLabel: '失败页',
+    allSucceeded: '全部成功',
+    charsUnit: '{n} 字符',
+    imagesLocalized: '图片已本地化：成功 <b class="ok">{ok}</b> / 共 <b>{total}</b>',
+    imagesFailedSuffix: ' · 失败 <b class="bad">{failed}</b>',
+    imageDownloadFailed: '图片下载失败：{err}',
+    parseRespFailed: 'HTTP {status}: 响应解析失败',
+    networkError: '网络错误，连接中断',
+    connLostIncomplete: '连接中断，未收到完整结果',
+    partialPreserved: '，已保留完成的页面',
+    conversionStopped: '已停止转换{partial}',
+    selectFileFirst: '请先选择文件',
+    uploading: '上传中…',
+    uploadCompleteWaiting: '上传完成，等待服务器…',
+    enterUrl: '请输入 URL',
+    fetching: '抓取中…',
+    browserUnsupported: '浏览器不支持',
+    copiedToast: 'Markdown 已复制到剪贴板',
+    copyFailed: '复制失败: {err}',
+  },
+  en: {
+    sub: 'Documents · Web → Markdown',
+    selectModel: 'Select Model',
+    addModel: 'Add Model',
+    editModel: 'Edit Model',
+    toggleTheme: 'Toggle theme',
+    tabFile: 'File',
+    tabUrl: 'Web URL',
+    parseMode: 'Parse Mode',
+    modeAuto: 'Auto',
+    modeDirect: 'Direct',
+    modeDescAuto: 'Extracts embedded text directly (text-based PDF, Word / PPT / Excel) without calling a model; scanned pages, images, and legacy Office files automatically fall back to OCR.',
+    modeDescDirect: 'Extracts embedded text only without calling any model (fastest). Scanned PDFs and images without a text layer will fail.',
+    modeDescOcr: 'Renders every page as an image for the vision OCR model. Best for tables, formulas, layouts, and scanned documents.',
+    modeDescUrlSuffix: ' Web articles are unaffected; only applies to URLs pointing to PDF / Office files.',
+    dropTitle: '<em>Click to browse</em> or drop a file',
+    dropHint: 'Or press <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste a file / screenshot',
+    remove: 'Remove',
+    convertFile: 'Convert to Markdown',
+    webUrl: 'Web URL',
+    downloadImages: 'Download images locally<small>Cache web images locally to prevent broken links</small>',
+    fetchConvert: 'Fetch &amp; Convert',
+    kbdSubmit: '<kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit',
+    preview: 'Preview',
+    source: 'Source',
+    stop: 'Stop',
+    copy: 'Copy',
+    copied: 'Copied',
+    downloadMd: 'Download .md',
+    readyTitle: 'Ready',
+    readyDesc: 'Upload a file or enter a web URL on the left. Converted results will appear here page by page.',
+    processing: 'Processing…',
+    loadingHint: 'Large files or scanned documents may take longer, please wait.',
+    displayName: 'Display Name',
+    namePlaceholder: 'e.g. xiaomi-ocr-0',
+    modelNameLabel: 'Model Name (request model)',
+    baseUrlLabel: 'Base URL (OpenAI-compatible API)',
+    dialogNote: 'Saved on the server and shared across users; API keys are never sent back to the browser.',
+    delete: 'Delete',
+    confirmDelete: 'Confirm delete?',
+    cancel: 'Cancel',
+    save: 'Save',
+    checking: 'Checking…',
+    onlineMs: 'Online · {ms} ms',
+    offline: 'Offline',
+    noApiKey: ' · No API key',
+    checkOnline: 'Check status',
+    edit: 'Edit',
+    cannotConnect: 'Cannot connect to server',
+    switchedTo: 'Switched to {name}',
+    keyConfigured: 'Configured (leave blank to keep)',
+    keyOptional: 'Optional',
+    errModelRequired: 'Please enter a model name',
+    errBaseUrl: 'Base URL must start with http:// or https://',
+    checkingConn: 'Checking connection…',
+    savedOnline: 'Saved (model online)',
+    addedOnline: 'Added and switched to {name} (model online)',
+    savedOffline: 'Saved, but {prefix}{text}. You can edit and save again, or close.',
+    modelOfflinePrefix: 'model offline: ',
+    modelDeleted: 'Model deleted',
+    filePasted: 'File pasted',
+    stageParsing: 'Parsing document…',
+    stageRendering: 'Rendering pages…',
+    stageOcr: 'Running OCR…',
+    phaseUpload: 'Upload',
+    phaseReceive: 'Receive',
+    phaseFetch: 'Fetch',
+    phaseParsing: 'Direct Parse',
+    phaseRendering: 'Render',
+    phaseOcr: 'OCR',
+    slowestStage: 'Slowest stage',
+    pageRecognizing: 'Page {n} recognizing',
+    pageIncomplete: 'Page {n} incomplete',
+    pageFailed: 'Page {n} failed: {err}',
+    unknownError: 'Unknown error',
+    pagesCompleted: 'Completed {done} / {total} pages',
+    emptyResult: '(Empty result)',
+    statTotal: 'Total',
+    statMode: 'Mode',
+    statPages: 'Pages',
+    failedPagesTitle: 'Failed pages: {pages}',
+    failedPagesLabel: 'Failed',
+    allSucceeded: 'All succeeded',
+    charsUnit: '{n} chars',
+    imagesLocalized: 'Images localized: <b class="ok">{ok}</b> / <b>{total}</b>',
+    imagesFailedSuffix: ' · failed <b class="bad">{failed}</b>',
+    imageDownloadFailed: 'Image download failed: {err}',
+    parseRespFailed: 'HTTP {status}: Failed to parse response',
+    networkError: 'Network error, connection lost',
+    connLostIncomplete: 'Connection lost before receiving complete result',
+    partialPreserved: ' (completed pages preserved)',
+    conversionStopped: 'Conversion stopped{partial}',
+    selectFileFirst: 'Please select a file first',
+    uploading: 'Uploading…',
+    uploadCompleteWaiting: 'Upload complete, waiting for server…',
+    enterUrl: 'Please enter a URL',
+    fetching: 'Fetching…',
+    browserUnsupported: 'Not supported by browser',
+    copiedToast: 'Markdown copied to clipboard',
+    copyFailed: 'Copy failed: {err}',
+  },
+};
+const storedLang = lsGet('a2m-lang');
+let currentLang = I18N[storedLang]
+  ? storedLang
+  : ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+
+function t(key, vars) {
+  let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) str = str.replaceAll('{' + k + '}', v);
+  }
+  return str;
+}
+function modeDesc(mode) {
+  return t(mode === 'auto' ? 'modeDescAuto' : mode === 'direct' ? 'modeDescDirect' : 'modeDescOcr');
+}
+function applyLang() {
+  document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+  const btnLang = $('#btn-lang');
+  if (btnLang) btnLang.textContent = currentLang === 'zh' ? 'EN' : '中';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll('#mode-seg button').forEach(b => { b.dataset.tip = modeDesc(b.dataset.mode); });
+  if (typeof renderModeDesc === 'function') renderModeDesc(false);
+  if (typeof renderModels === 'function' && typeof profiles !== 'undefined' && profiles.length) renderModels();
+}
+$('#btn-lang').addEventListener('click', () => {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  lsSet('a2m-lang', currentLang);
+  applyLang();
+});
+
 
 // ---- Parse mode ------------------------------------------------------------
-const MODES = {
-  auto: '优先直接提取文件自带的文字（有文字层的 PDF、Word / PPT / Excel），速度快、不调用模型；扫描页、图片、旧版 Office 自动交给模型识别。',
-  direct: '只提取文件自带的文字，完全不调用模型，最快。扫描件、图片没有文字层，会直接报错。',
-  ocr: '每页转成图片交给模型识别。表格、公式、版式还原最好；适合扫描件，或直接解析效果不理想时。',
-};
+const MODES = { auto: true, direct: true, ocr: true };
 const storedMode = MODES[lsGet('a2m-mode')] ? lsGet('a2m-mode') : null;
 let parseMode = storedMode || 'ocr';
 
 function renderModeDesc(flash) {
   const desc = $('#mode-desc');
-  let text = MODES[parseMode];
-  if (activeTab === 'url') text += ' 网页文章不受影响，仅对链接指向的 PDF / Office 文件生效。';
+  let text = modeDesc(parseMode);
+  if (activeTab === 'url') text += t('modeDescUrlSuffix');
   desc.innerHTML = icon('info') + `<span>${escapeHtml(text)}</span>`;
   if (flash) { desc.classList.remove('flash'); void desc.offsetWidth; desc.classList.add('flash'); }
 }
@@ -938,7 +1173,7 @@ function setMode(mode, save) {
   renderModeDesc(changed);
 }
 document.querySelectorAll('#mode-seg button').forEach(b => {
-  b.dataset.tip = MODES[b.dataset.mode];
+  b.dataset.tip = modeDesc(b.dataset.mode);
   b.addEventListener('click', () => setMode(b.dataset.mode, true));
 });
 setMode(parseMode, false);
@@ -989,14 +1224,14 @@ function dotClass(s) { return { ok: 'ok', warn: 'warn', err: 'err', checking: 'c
 
 async function checkModel(id) {
   if (!id) return null;
-  modelStatus[id] = { state: 'checking', text: '检查中…' };
+  modelStatus[id] = { state: 'checking', text: t('checking') };
   renderModels();
   let s;
   try {
     const d = await handleResponse(await fetch(`/models/${encodeURIComponent(id)}/status`));
-    if (d.online && d.model_found !== false) s = { state: 'ok', text: `在线 · ${d.latency_ms} ms` };
+    if (d.online && d.model_found !== false) s = { state: 'ok', text: t('onlineMs', { ms: d.latency_ms }) };
     else if (d.online) s = { state: 'warn', text: d.error };
-    else s = { state: 'err', text: d.error || '离线' };
+    else s = { state: 'err', text: d.error || t('offline') };
   } catch (e) {
     s = { state: 'err', text: e.message };
   }
@@ -1010,15 +1245,15 @@ function renderModels() {
   const cs = cur ? statusOf(cur.id) : statusOf(null);
   $('#model-name').textContent = cur ? cur.name : '-';
   $('#model-dot').className = 'dot ' + dotClass(cs);
-  btnModel.title = cur ? `${cur.model} @ ${hostOf(cur.base_url)}${cs.text ? '\n' + cs.text : ''}` : '选择模型';
+  btnModel.title = cur ? `${cur.model} @ ${hostOf(cur.base_url)}${cs.text ? '\n' + cs.text : ''}` : t('selectModel');
   $('#model-list').innerHTML = models.profiles.map(p => {
     const on = p.id === selectedModel;
     const s = statusOf(p.id);
     return `<div class="menu-item model-item${on ? ' active' : ''}" data-id="${escapeHtml(p.id)}" role="button" tabindex="0">
       <span class="mi-check">${on ? icon('check') : ''}</span>
-      <span class="mi-text"><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.model)} · ${escapeHtml(hostOf(p.base_url))}${p.has_api_key ? '' : ' · 未配置 Key'}</small>${s.text ? `<small class="mi-status ${dotClass(s)}"><span class="dot ${dotClass(s)}"></span>${escapeHtml(s.text)}</small>` : ''}</span>
-      <button class="mi-edit" data-check="${escapeHtml(p.id)}" title="检查是否在线">${icon('refresh')}</button>
-      <button class="mi-edit" data-edit="${escapeHtml(p.id)}" title="编辑">${icon('edit')}</button>
+      <span class="mi-text"><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.model)} · ${escapeHtml(hostOf(p.base_url))}${p.has_api_key ? '' : t('noApiKey')}</small>${s.text ? `<small class="mi-status ${dotClass(s)}"><span class="dot ${dotClass(s)}"></span>${escapeHtml(s.text)}</small>` : ''}</span>
+      <button class="mi-edit" data-check="${escapeHtml(p.id)}" title="${escapeHtml(t('checkOnline'))}">${icon('refresh')}</button>
+      <button class="mi-edit" data-edit="${escapeHtml(p.id)}" title="${escapeHtml(t('edit'))}">${icon('edit')}</button>
     </div>`;
   }).join('');
 }
@@ -1032,7 +1267,7 @@ async function loadModels() {
   } catch {
     $('#model-name').textContent = '-';
     $('#model-dot').className = 'dot err';
-    btnModel.title = '无法连接服务';
+    btnModel.title = t('cannotConnect');
   }
 }
 
@@ -1057,7 +1292,7 @@ $('#model-list').addEventListener('click', (e) => {
   lsSet('a2m-model', selectedModel);
   renderModels();
   toggleMenu(false);
-  toast('已切换到 ' + $('#model-name').textContent);
+  toast(t('switchedTo', { name: $('#model-name').textContent }));
   checkModel(selectedModel);
 });
 $('#btn-model-add').addEventListener('click', () => { toggleMenu(false); openModelDialog(null); });
@@ -1073,18 +1308,18 @@ function dialogError(msg) {
 function resetDeleteBtn() {
   const b = $('#mf-delete');
   b.classList.remove('confirm');
-  b.textContent = '删除';
+  b.textContent = t('delete');
 }
 
 function openModelDialog(id) {
   editingId = id;
   const p = id ? models.profiles.find(x => x.id === id) : null;
-  $('#mf-title').textContent = p ? '编辑模型' : '新增模型';
+  $('#mf-title').textContent = p ? t('editModel') : t('addModel');
   $('#mf-name').value = p ? p.name : '';
   $('#mf-model').value = p ? p.model : '';
   $('#mf-base').value = p ? p.base_url : '';
   $('#mf-key').value = '';
-  $('#mf-key').placeholder = p && p.has_api_key ? '已配置，留空则不修改' : '没有可留空';
+  $('#mf-key').placeholder = p && p.has_api_key ? t('keyConfigured') : t('keyOptional');
   $('#mf-delete').hidden = !p || models.profiles.length <= 1;
   resetDeleteBtn();
   dialogError('');
@@ -1116,9 +1351,9 @@ $('#model-form').addEventListener('submit', async (e) => {
     base_url: $('#mf-base').value.trim(),
     api_key: $('#mf-key').value.trim() || null,
   };
-  if (!body.model) { dialogError('请填写模型名'); return; }
+  if (!body.model) { dialogError(t('errModelRequired')); return; }
   if (!body.name) body.name = body.model;
-  if (!/^https?:\/\//.test(body.base_url)) { dialogError('Base URL 需以 http:// 或 https:// 开头'); return; }
+  if (!/^https?:\/\//.test(body.base_url)) { dialogError(t('errBaseUrl')); return; }
   const save = $('#mf-save');
   save.disabled = true;
   try {
@@ -1128,25 +1363,25 @@ $('#model-form').addEventListener('submit', async (e) => {
     if (!editingId) { selectedModel = d.id; lsSet('a2m-model', d.id); }
     applyModels(d);
     const savedId = editingId || d.id;
-    $('#mf-save').textContent = '检查连接…';
+    $('#mf-save').textContent = t('checkingConn');
     const s = await checkModel(savedId);
     if (s.state === 'ok') {
       dlg.close();
-      toast((editingId ? '已保存' : '已新增并切换到 ' + body.name) + '，模型在线');
+      toast(editingId ? t('savedOnline') : t('addedOnline', { name: body.name }));
     } else {
       // Saved either way; keep the dialog open so the config can be fixed.
       editingId = savedId;
-      $('#mf-title').textContent = '编辑模型';
+      $('#mf-title').textContent = t('editModel');
       $('#mf-delete').hidden = models.profiles.length <= 1;
       $('#mf-key').value = '';
-      $('#mf-key').placeholder = '已配置，留空则不修改';
-      dialogError(`已保存，但${s.state === 'warn' ? '' : '模型不在线：'}${s.text}。可修改后重新保存，或直接关闭。`);
+      $('#mf-key').placeholder = t('keyConfigured');
+      dialogError(t('savedOffline', { prefix: s.state === 'warn' ? '' : t('modelOfflinePrefix'), text: s.text }));
     }
   } catch (err) {
     dialogError(err.message);
   } finally {
     save.disabled = false;
-    save.textContent = '保存';
+    save.textContent = t('save');
   }
 });
 
@@ -1154,13 +1389,13 @@ $('#mf-delete').addEventListener('click', async () => {
   const b = $('#mf-delete');
   if (!b.classList.contains('confirm')) {
     b.classList.add('confirm');
-    b.textContent = '确认删除？';
+    b.textContent = t('confirmDelete');
     return;
   }
   try {
     applyModels(await modelRequest('DELETE', `/models/${encodeURIComponent(editingId)}`));
     dlg.close();
-    toast('模型已删除');
+    toast(t('modelDeleted'));
   } catch (err) {
     dialogError(err.message);
     resetDeleteBtn();
@@ -1244,7 +1479,7 @@ document.addEventListener('paste', (e) => {
   }
   switchTab('file');
   setFile(f);
-  toast('已粘贴文件');
+  toast(t('filePasted'));
 });
 
 function switchTab(name) {
@@ -1262,8 +1497,8 @@ function formatMs(ms) {
 }
 
 // ---- Busy / loading state --------------------------------------------------
-const STAGE_LABELS = { parsing: '解析文档…', rendering: '渲染页面…', ocr: '模型识别中…' };
-const PHASE_LABELS = { upload: '上传', receive: '服务器接收', fetch: '抓取', parsing: '直接解析', rendering: '渲染', ocr: '模型识别' };
+const STAGE_LABELS = { get parsing() { return t('stageParsing'); }, get rendering() { return t('stageRendering'); }, get ocr() { return t('stageOcr'); } };
+const PHASE_LABELS = { get upload() { return t('phaseUpload'); }, get receive() { return t('phaseReceive'); }, get fetch() { return t('phaseFetch'); }, get parsing() { return t('phaseParsing'); }, get rendering() { return t('phaseRendering'); }, get ocr() { return t('phaseOcr'); } };
 let timerHandle = null;
 let current = null;           // in-flight request: { promise, abort() }
 let streamPages = null;       // per-page results of a streamed conversion (null = not paged)
@@ -1315,7 +1550,7 @@ function finishPhases(timings) {
     let slow = 0;
     phases.forEach((p, i) => { if (phaseMs(p) > phaseMs(phases[slow])) slow = i; });
     const el = document.querySelector(`.phase[data-i="${slow}"]`);
-    if (el) { el.classList.add('slow'); el.title = '耗时最长的阶段'; }
+    if (el) { el.classList.add('slow'); el.title = t('slowestStage'); }
   }
 }
 
@@ -1340,14 +1575,14 @@ function setBusy(btn, on, label) {
   busy = on;
   busyBtn = on ? btn : null;
   document.querySelectorAll('button.primary').forEach(b => { b.disabled = on; });
-  btn.innerHTML = on ? '<span class="spinner"></span>' + (label || '处理中…') : btn.dataset.label;
+  btn.innerHTML = on ? '<span class="spinner"></span>' + (label || t('processing')) : btn.dataset.label;
   $('#btn-stop').hidden = !on;
   clearInterval(timerHandle);
   if (on) {
     runStart = performance.now();
     phases = [];
     renderPhases();
-    setStage(label || '处理中…');
+    setStage(label || t('processing'));
     setBar('indeterminate');
     setDetail('');
     $('#run').hidden = false;
@@ -1402,10 +1637,10 @@ function slotHtml(i) {
   const p = streamPages[i];
   if (!p) {
     return busy
-      ? `<div class="page-pending"><span class="spinner"></span>第 ${i + 1} 页 识别中<span class="line"></span></div>`
-      : `<div class="page-pending">第 ${i + 1} 页 未完成</div>`;
+      ? `<div class="page-pending"><span class="spinner"></span>${escapeHtml(t('pageRecognizing', { n: i + 1 }))}<span class="line"></span></div>`
+      : `<div class="page-pending">${escapeHtml(t('pageIncomplete', { n: i + 1 }))}</div>`;
   }
-  if (!p.success) return `<div class="page-failed">第 ${i + 1} 页转换失败：${escapeHtml(p.error || '未知错误')}</div>`;
+  if (!p.success) return `<div class="page-failed">${escapeHtml(t('pageFailed', { n: i + 1, err: p.error || t('unknownError') }))}</div>`;
   return renderMd(p.markdown);
 }
 
@@ -1415,7 +1650,7 @@ function updateProgress() {
   const cur = phases[phases.length - 1];
   if (cur && cur.key === 'ocr' && cur.end === undefined) {
     setBar('pct', total ? (done / total) * 100 : 0);
-    setDetail(`已完成 ${done} / ${total} 页`);
+    setDetail(t('pagesCompleted', { done, total }));
   }
 }
 
@@ -1458,7 +1693,7 @@ function paintOutput() {
     output.classList.add('rendered');
     output.innerHTML = paged
       ? streamPages.map((_, i) => `<section class="page-slot" data-page="${i}">${slotHtml(i)}</section>`).join('')
-      : (renderMd(preferredMarkdown(lastResult)) || '<p style="color:var(--muted)">（结果为空）</p>');
+      : (renderMd(preferredMarkdown(lastResult)) || `<p style="color:var(--muted)">${escapeHtml(t('emptyResult'))}</p>`);
   }
 }
 
@@ -1470,14 +1705,14 @@ function showResult(d, name) {
   clearError();
   lastResult = d;
   lastName = name || 'output';
-  const parts = [chip('clock', '总计', formatMs(runStart ? Math.round(performance.now() - runStart) : d.elapsed_ms))];
-  if (d.parse_mode_used) parts.push(chip('sparkle', '模式', escapeHtml(d.parse_mode_used), 'accent'));
+  const parts = [chip('clock', t('statTotal'), formatMs(runStart ? Math.round(performance.now() - runStart) : d.elapsed_ms))];
+  if (d.parse_mode_used) parts.push(chip('sparkle', t('statMode'), escapeHtml(d.parse_mode_used), 'accent'));
   if (d.total_pages !== undefined) {
-    parts.push(chip('pages', '页数', d.total_pages));
+    parts.push(chip('pages', t('statPages'), d.total_pages));
     const failed = d.failed_pages || [];
     parts.push(failed.length
-      ? `<span class="chip err" title="失败页: ${escapeHtml(failed.join(', '))}">${icon('alert')}失败页 <b>${failed.length}</b></span>`
-      : chip('check', '', '全部成功', 'ok'));
+      ? `<span class="chip err" title="${escapeHtml(t('failedPagesTitle', { pages: failed.join(', ') }))}">${icon('alert')}${escapeHtml(t('failedPagesLabel'))} <b>${failed.length}</b></span>`
+      : chip('check', '', t('allSucceeded'), 'ok'));
   }
   if (d.source_filename) parts.push(chip('file', '', escapeHtml(d.source_filename)));
   const src = d.source || {};
@@ -1485,7 +1720,7 @@ function showResult(d, name) {
   if (src.author) parts.push(chip('user', '', escapeHtml(src.author)));
   if (src.url) parts.push(`<span class="chip">${icon('link')}<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.url.replace(/^https?:\/\//, ''))}</a></span>`);
   const md = preferredMarkdown(d);
-  parts.push(chip('', '', `${md.length.toLocaleString()} 字符`));
+  parts.push(chip('', '', t('charsUnit', { n: md.length.toLocaleString() })));
   stats.innerHTML = parts.join('');
 
   if (Array.isArray(d.images) && d.images.length) {
@@ -1493,12 +1728,12 @@ function showResult(d, name) {
     const total = d.images.length;
     const failed = total - ok;
     imgSum.className = 'notice ' + (failed ? 'warn' : 'info');
-    imgSum.innerHTML = `${icon('image')}<div class="msg">图片已本地化：成功 <b class="ok">${ok}</b> / 共 <b>${total}</b>` +
-      (failed ? ` · 失败 <b class="bad">${failed}</b>` : '') + '</div>';
+    imgSum.innerHTML = `${icon('image')}<div class="msg">${t('imagesLocalized', { ok, total })}` +
+      (failed ? t('imagesFailedSuffix', { failed }) : '') + '</div>';
     imgSum.hidden = false;
   } else if (d.images_error) {
     imgSum.className = 'notice warn';
-    imgSum.innerHTML = `${icon('image')}<div class="msg">图片下载失败：${escapeHtml(d.images_error)}</div>`;
+    imgSum.innerHTML = `${icon('image')}<div class="msg">${escapeHtml(t('imageDownloadFailed', { err: d.images_error }))}</div>`;
     imgSum.hidden = false;
   } else {
     imgSum.hidden = true;
@@ -1515,7 +1750,7 @@ function showResult(d, name) {
 
 async function handleResponse(resp) {
   let data;
-  try { data = await resp.json(); } catch { throw new Error(`HTTP ${resp.status}: 响应解析失败`); }
+  try { data = await resp.json(); } catch { throw new Error(t('parseRespFailed', { status: resp.status })); }
   if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
   return data;
 }
@@ -1585,7 +1820,7 @@ function xhrStream(url, body, { onUploadProgress, onUploadDone, onEvent }) {
       pump();
       if (!failed) resolve();
     };
-    xhr.onerror = () => fail(new Error('网络错误，连接中断'));
+    xhr.onerror = () => fail(new Error(t('networkError')));
     xhr.onabort = () => fail(abortError());
     xhr.open('POST', url);
     xhr.send(body);
@@ -1624,7 +1859,7 @@ async function streamConvert(btn, label, nameOf, start) {
   try {
     current = start(onEvent);
     await current.promise;
-    if (!result) throw new Error('连接中断，未收到完整结果');
+    if (!result) throw new Error(t('connLostIncomplete'));
     finishPhases(result.timings);
     name = nameOf(result);
     showResult(result, name);
@@ -1632,8 +1867,8 @@ async function streamConvert(btn, label, nameOf, start) {
     finishPhases();
     keepPartial(name);
     const aborted = e.name === 'AbortError';
-    const partial = lastResult ? '，已保留完成的页面' : '';
-    showError(aborted ? `已停止转换${partial}` : e.message + partial);
+    const partial = lastResult ? t('partialPreserved') : '';
+    showError(aborted ? t('conversionStopped', { partial }) : e.message + partial);
   } finally {
     if (current) current.abort();  // releases the connection if we bailed out mid-stream
     current = null;
@@ -1647,13 +1882,13 @@ $('#btn-stop').addEventListener('click', () => { if (current) current.abort(); }
 // ---- Submit handlers -------------------------------------------------------
 const btnFile = $('#btn-file'); btnFile.dataset.label = btnFile.innerHTML;
 btnFile.addEventListener('click', () => {
-  if (!selectedFile) { showError('请先选择文件'); return; }
+  if (!selectedFile) { showError(t('selectFileFirst')); return; }
   const f = selectedFile;
   const fd = new FormData();
   fd.append('file', f);
   fd.append('parse_mode', parseMode);
   if (selectedModel) fd.append('model', selectedModel);
-  streamConvert(btnFile, '上传中…', () => stripExt(f.name), (onEvent) => {
+  streamConvert(btnFile, t('uploading'), () => stripExt(f.name), (onEvent) => {
     startPhase('upload');
     setBar('pct', 0);
     return xhrStream('/convert/file/stream', fd, {
@@ -1665,7 +1900,7 @@ btnFile.addEventListener('click', () => {
       },
       onUploadDone: () => {
         startPhase('receive');
-        setStage('上传完成，等待服务器…');
+        setStage(t('uploadCompleteWaiting'));
         setBar('indeterminate');
         setDetail('');
       },
@@ -1677,7 +1912,7 @@ btnFile.addEventListener('click', () => {
 const btnUrl = $('#btn-url'); btnUrl.dataset.label = btnUrl.innerHTML;
 btnUrl.addEventListener('click', () => {
   const url = $('#url-input').value.trim();
-  if (!url) { showError('请输入 URL'); return; }
+  if (!url) { showError(t('enterUrl')); return; }
   const body = JSON.stringify({
     url,
     download_images: $('#url-download-images').checked,
@@ -1690,7 +1925,7 @@ btnUrl.addEventListener('click', () => {
     if (!name) { try { name = new URL(url).hostname; } catch { name = 'page'; } }
     return stripExt(name);
   };
-  streamConvert(btnUrl, '抓取中…', nameOf, (onEvent) => {
+  streamConvert(btnUrl, t('fetching'), nameOf, (onEvent) => {
     startPhase('fetch');
     const ac = new AbortController();
     const promise = (async () => {
@@ -1747,7 +1982,7 @@ async function copyText(text) {
   ta.select();
   const ok = document.execCommand('copy');
   ta.remove();
-  if (!ok) throw new Error('浏览器不支持');
+  if (!ok) throw new Error(t('browserUnsupported'));
 }
 
 $('#btn-copy').addEventListener('click', async () => {
@@ -1758,16 +1993,16 @@ $('#btn-copy').addEventListener('click', async () => {
     await copyText(text);
     const btn = $('#btn-copy');
     btn.classList.add('done');
-    btn.querySelector('span').textContent = '已复制';
+    btn.querySelector('span').textContent = t('copied');
     btn.querySelector('use').setAttribute('href', '#i-check');
     setTimeout(() => {
       btn.classList.remove('done');
-      btn.querySelector('span').textContent = '复制';
+      btn.querySelector('span').textContent = t('copy');
       btn.querySelector('use').setAttribute('href', '#i-copy');
     }, 1500);
-    toast('Markdown 已复制到剪贴板');
+    toast(t('copiedToast'));
   } catch (e) {
-    showError('复制失败: ' + e.message);
+    showError(t('copyFailed', { err: e.message }));
   }
 });
 
@@ -1783,6 +2018,7 @@ $('#btn-download').addEventListener('click', () => {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
+applyLang();
 </script>
 </body>
 </html>
